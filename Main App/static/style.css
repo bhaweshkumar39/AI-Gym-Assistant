@@ -268,3 +268,23 @@ button:focus-visible { outline: 3px solid var(--accent) !important; outline-offs
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+/* ---------- Dropdown list: readable options ---------- */
+[data-baseweb="popover"] ul,
+[data-baseweb="popover"] li,
+[role="listbox"],
+[role="option"] {
+  background-color: var(--raised) !important;
+}
+[data-baseweb="popover"] li,
+[data-baseweb="popover"] li *,
+[role="option"],
+[role="option"] * {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+[data-baseweb="popover"] li:hover,
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+  background-color: var(--line) !important;
+}
+[data-baseweb="select"] svg { fill: var(--text) !important; }
