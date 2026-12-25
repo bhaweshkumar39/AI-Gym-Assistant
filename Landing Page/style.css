@@ -1,0 +1,66 @@
+:root{color-scheme:light;--bg:#eceff3;--ink:#0f1a3a;--muted:#4c5674;--blue:#2440e6;--yellow:#ffd233;--line:#c5ccda;--card:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a3a;--ink:#eef1fa;--muted:#b4bdd8;--line:#2d3a66;--card:#18254d}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Barlow,system-ui,sans-serif}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+h1,h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:.95;text-wrap:balance}
+h1{font-size:clamp(3.8rem,10vw,7.5rem);margin-bottom:1.5rem}
+h2{font-size:clamp(2.6rem,6vw,4.5rem);margin-bottom:1.25rem}
+a{color:inherit}
+a:focus-visible,video:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding-block:1.25rem;border-bottom:2px solid var(--ink)}
+.nav a{text-decoration:none;font-weight:600}
+.nav div{display:flex;gap:1.5rem}
+.nav div a:hover{text-decoration:underline;text-underline-offset:6px}
+.logo{display:flex;align-items:center;gap:.6rem;font:800 1.6rem "Barlow Condensed",sans-serif}
+.logo i{width:22px;height:22px;border-radius:50%;border:6px solid var(--blue);background:var(--yellow)}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding-block:4rem}
+.lead{max-width:32rem;font-size:1.25rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{padding:.9rem 1.8rem;border:2px solid var(--ink);border-radius:99px;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.solid:hover{background:var(--yellow);border-color:var(--yellow);color:#0f1a3a}
+
+.stage{background:var(--blue);color:#fff;border-radius:28px;padding:1.25rem}
+.stage svg{display:block;width:100%;max-height:380px}
+.bone{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.joint{fill:#fff}
+.joint.hot{fill:var(--yellow)}
+.floor{stroke:#fff;stroke-opacity:.35;stroke-width:3}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.readout p{background:#fff;color:#0f1a3a;border-radius:14px;padding:.6rem .8rem;font-size:.85rem}
+.readout b{display:block;font:800 1.8rem/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+figcaption{font-size:.8rem;margin-top:.6rem;text-align:center}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--ink);text-align:center}
+.stats div{display:flex;flex-direction:column-reverse;padding:1.5rem .5rem}
+.stats dd{font:800 clamp(2.4rem,7vw,4.5rem)/1 "Barlow Condensed",sans-serif}
+.stats dt{color:var(--muted)}
+
+#visuals{padding-block:6rem}
+.gallery,.row{display:flex;gap:1rem}
+.gallery{flex-direction:column}
+.row{align-items:flex-start}
+.gallery img{flex:1 1 0;min-width:0;width:100%;height:auto;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+
+.demo{background:#0f1a3a;color:#fff;padding-block:5rem}
+.demo p{max-width:36rem;margin-bottom:2rem}
+.demo video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:18px}
+.demo ul{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem;list-style:none}
+.demo li{background:var(--yellow);color:#0f1a3a;font-weight:600;padding:.5rem 1.1rem;border-radius:99px}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding-block:6rem}
+.links a{display:block;padding:1rem .5rem;border-bottom:2px solid var(--line);font:700 2rem "Barlow Condensed",sans-serif;text-decoration:none}
+.links a:hover{background:var(--yellow);color:#0f1a3a}
+footer{border-top:2px solid var(--ink);padding-block:1.5rem;color:var(--muted)}
+
+@media (max-width:800px){
+  .hero,.contact{grid-template-columns:1fr}
+  .row{flex-direction:column}
+  .gallery img{flex:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

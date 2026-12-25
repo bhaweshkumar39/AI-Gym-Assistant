@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-time AI Gym Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav wrap">
+    <a href="#" class="logo"><i></i>AI Gym Coach</a>
+    <div>
+      <a href="#visuals">Gallery</a>
+      <a href="#demo">Demo</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero wrap">
+    <div>
+      <h1>Your AI gym coach</h1>
+      <p class="lead">It's hard to check your own form in the middle of a set. This coach watches you through your camera and tells you what to fix while you're still lifting.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://ai-gym-assistant-99.streamlit.app/" target="_blank" rel="noopener noreferrer">Try it live</a>
+        <a class="btn" href="#demo">Watch demo</a>
+      </div>
+    </div>
+
+    <figure class="stage">
+      <svg viewBox="0 0 300 340" role="img" aria-label="Animated skeleton doing a squat">
+        <line class="floor" x1="30" y1="310" x2="270" y2="310"/>
+        <polyline id="leg" class="bone"/>
+        <polyline id="torso" class="bone"/>
+        <polyline id="arm" class="bone"/>
+        <circle id="head" class="joint" r="18"/>
+        <circle id="hip" class="joint" r="8"/>
+        <circle id="knee" class="joint hot" r="10"/>
+        <circle class="joint" cx="150" cy="306" r="8"/>
+      </svg>
+      <div class="readout">
+        <p>Reps<b id="reps">0</b></p>
+        <p>Knee angle<b id="angle">180°</b></p>
+        <p>Cue<b id="cue">Go down</b></p>
+      </div>
+      <figcaption>Simulated preview</figcaption>
+    </figure>
+  </header>
+
+  <dl class="stats wrap">
+    <div><dt>Average latency</dt><dd>100 ms</dd></div>
+    <div><dt>Exercises</dt><dd>5+</dd></div>
+    <div><dt>Form accuracy</dt><dd>95%</dd></div>
+  </dl>
+
+  <section class="wrap" id="visuals">
+    <h2>Made for people who lift</h2>
+    <div class="gallery">
+      <div class="row">
+        <img src="./Images/Squat_form.png" alt="Squat form analysis">
+        <img src="./Images/deadlift-form-header.jpg" alt="Deadlift posture feedback">
+      </div>
+      <div class="row">
+        <img src="./Images/overhead.jfif" alt="Overhead press alignment">
+        <img src="./Images/images.jfif" alt="Exercise form analysis">
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="wrap">
+      <h2>Watch it work</h2>
+      <p>Here's the coach spotting mistakes and calling them out as they happen. You don't need any special gear. Your phone or webcam is enough.</p>
+      <video src="videos/video.mp4" controls playsinline preload="metadata"></video>
+      <ul>
+        <li>Tracks your posture</li>
+        <li>Talks you through it</li>
+        <li>Counts your reps</li>
+        <li>Responds as you move</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm looking for work in machine learning engineering, computer vision or AI products. If you're hiring, or just want to talk about the project, send me a message.</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/bhaweshkumar39" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:bhavishlohana786@gmail.com">Gmail</a>
+    </div>
+  </section>
+
+  <footer class="wrap">© 2026 AI Gym Coach (Developed By Muzamil , Moti , Bhavish)</footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // Size each photo by its own shape, so a row shares one height without cropping
+    for (const img of document.querySelectorAll('.gallery img')) {
+      const fit = () => { if (img.naturalHeight) img.style.flexGrow = img.naturalWidth / img.naturalHeight; };
+      img.complete ? fit() : img.addEventListener('load', fit);
+    }
+    let reps = 0, low = false;
+
+    function pose(d) { // d: 0 = standing, 1 = full squat
+      const knee = [150 + 55 * d, 232 + 8 * d];
+      const hip = [150 - 30 * d, 160 + 75 * d];
+      const neck = [150 + 15 * d, 80 + 80 * d];
+      $('leg').setAttribute('points', `150,306 ${knee} ${hip}`);
+      $('torso').setAttribute('points', `${hip} ${neck}`);
+      $('arm').setAttribute('points', `${neck} ${neck[0] + 30},${neck[1] + 35 - 30 * d} ${neck[0] + 70},${neck[1] + 45 - 45 * d}`);
+      for (const [id, p] of [['hip', hip], ['knee', knee], ['head', [neck[0] + 5, neck[1] - 24]]]) {
+        $(id).setAttribute('cx', p[0]);
+        $(id).setAttribute('cy', p[1]);
+      }
+      const a = [150 - knee[0], 306 - knee[1]], b = [hip[0] - knee[0], hip[1] - knee[1]];
+      const deg = Math.acos((a[0] * b[0] + a[1] * b[1]) / (Math.hypot(...a) * Math.hypot(...b))) * 180 / Math.PI;
+      $('angle').textContent = Math.round(deg) + '°';
+      if (d > .9 && !low) { low = true; $('cue').textContent = 'Drive up'; }
+      if (d < .1 && low) { low = false; $('reps').textContent = ++reps; $('cue').textContent = 'Go down'; }
+    }
+
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pose(.5);
+    else requestAnimationFrame(function tick(t) {
+      pose((1 - Math.cos(t / 600)) / 2);
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
