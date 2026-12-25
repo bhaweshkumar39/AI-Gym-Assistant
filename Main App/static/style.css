@@ -288,3 +288,13 @@ button:focus-visible { outline: 3px solid var(--accent) !important; outline-offs
   background-color: var(--line) !important;
 }
 [data-baseweb="select"] svg { fill: var(--text) !important; }
+/* ---------- Metric values: readable numbers and status ---------- */
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+[data-testid="stMetricValue"] {
+  font-family: var(--display) !important;
+  font-size: 1.7rem !important;
+}
