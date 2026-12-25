@@ -243,6 +243,27 @@ button:focus-visible { outline: 3px solid var(--accent) !important; outline-offs
 [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
   border-left-color: var(--red);
 }
+/* ---------- Number inputs: dark box, visible numbers ---------- */
+[data-testid="stNumberInputContainer"],
+[data-testid="stNumberInputContainer"] div,
+[data-testid="stNumberInputContainer"] input {
+  background-color: #0C1018 !important;
+}
+[data-testid="stNumberInputContainer"] input {
+  color: #F2F5FA !important;
+  -webkit-text-fill-color: #F2F5FA !important;
+  font-size: 1.1rem !important;
+}
+[data-testid="stNumberInputContainer"] button {
+  background-color: #1D2535 !important;
+  color: #F2F5FA !important;
+  border-radius: 0 !important;
+}
+[data-testid="stNumberInputContainer"] button:hover {
+  background-color: #FFC928 !important;
+  color: #14110A !important;
+}
+[data-testid="stNumberInputContainer"] button svg { fill: currentColor !important; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
