@@ -20,7 +20,7 @@ from services.coaching.voice_pipeline import VoicePipeline, autoplay_audio
 def main():
     st.set_page_config(
         page_icon="🏋️‍♀️",
-        page_title="AI Real-time GYM Coach",
+        page_title="AI Real-Time GYM Coach",
         initial_sidebar_state="expanded",
         layout="centered"
     )
