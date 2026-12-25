@@ -25,8 +25,9 @@ def main():
         layout="centered"
     )
 
-    load_css(os.path.join(os.getcwd(), "static", "style.css"))
-    inject_local_font(os.path.join(os.getcwd(), "static", "AdobeClean.otf"), "AdobeClean")
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    load_css(os.path.join(BASE_DIR, "static", "style.css"))
+    inject_local_font(os.path.join(BASE_DIR, "static", "AdobeClean.otf"), "AdobeClean")
 
     init_db()
 
