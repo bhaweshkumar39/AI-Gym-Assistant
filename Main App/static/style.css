@@ -223,6 +223,26 @@ button:focus-visible { outline: 3px solid var(--accent) !important; outline-offs
 @media (max-width: 640px) {
   .block-container { padding: 48px 1rem !important; }
 }
+/* ---------- Text colour, even if Streamlit is in light theme ---------- */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stMarkdownContainer"] h4 { color: var(--muted) !important; }
+[data-testid="stMarkdownContainer"] h3 { color: var(--text) !important; }
+[data-testid="stTextInput"] input::placeholder { color: var(--muted); opacity: .7; }
+[data-testid="stTextInput"] [data-baseweb="base-input"] { background: transparent !important; }
+
+/* ---------- Login button ---------- */
+[data-testid="stFormSubmitButton"] button {
+  min-height: 2.9rem;
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  border-radius: 8px !important;
+}
+[data-testid="stFormSubmitButton"] button p { color: #14110A !important; font-weight: 700; }
+
+/* ---------- Error message ---------- */
+[data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+  border-left-color: var(--red);
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
