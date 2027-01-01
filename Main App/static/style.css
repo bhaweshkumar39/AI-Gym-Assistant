@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=swap');
+
+/* ===== GYM THEME: iron black, plate steel, lifting yellow ===== */
+:root {
+  --iron: #0b0c0f;
+  --steel: #171a21;
+  --steel-2: #20242d;
+  --line: rgba(255, 255, 255, 0.09);
+  --chalk: #f2f2ee;
+  --volt: #ffc400;
+  --red: #e5383b;
+  --body: 'AdobeClean', 'Barlow', sans-serif;
+  --display: 'Bebas Neue', Impact, sans-serif;
+}
+
+.stApp {
+  color: var(--chalk);
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 196, 0, 0.10), transparent 55%),
+    var(--iron);
+}
+
+[data-testid="stHeader"] { background: transparent; }
+
+[data-testid="stSidebar"] {
+  background: var(--steel);
+  border-right: 3px solid var(--volt);
+}
+
+/* ===== TYPOGRAPHY ===== */
+.block-container,
+.block-container * { font-family: var(--body) !important; }
+
+.block-container h1,
+.block-container h1 *,
+.block-container h2,
+.block-container h2 *,
+.block-container h3,
+.block-container h3 * {
+  font-family: var(--display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+
+.block-container h1 { font-size: clamp(2.6rem, 8vw, 4rem) !important; line-height: 1 !important; }
+
+/* Barbell-style bar under the main title */
+.block-container h1::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 8px;
+  margin-top: 10px;
+  background: linear-gradient(90deg,
+    var(--volt) 0 12px, transparent 12px 16px,
+    var(--volt) 16px 24px, var(--chalk) 24px 96px,
+    var(--volt) 96px 104px, transparent 104px 108px,
+    var(--volt) 108px);
+}
+
+/* Keep Streamlit icons from turning into plain text */
+[data-testid="stIconMaterial"],
+.block-container [data-testid="stIconMaterial"] {
+  font-family: 'Material Symbols Rounded' !important;
+}
+
+/* ===== LAYOUT ===== */
+.block-container {
+  max-width: 750px !important;
+  padding: 50px 3rem !important;
+}
+
+/* ===== BUTTONS ===== */
+button,
+.stButton button,
+.stDownloadButton button,
+.MuiBox-root button {
+  background-color: var(--steel-2) !important;
+  color: var(--chalk) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.stButton button,
+.stDownloadButton button,
+[data-testid="stBaseButton-secondaryFormSubmit"] {
+  min-height: 3rem;
+  font-weight: 600;
+  border-left: 4px solid var(--volt) !important;
+}
+
+.stButton button:hover,
+.stDownloadButton button:hover,
+[data-testid="stBaseButton-secondaryFormSubmit"]:hover {
+  background-color: var(--volt) !important;
+  color: #111 !important;
+  box-shadow: 0 6px 20px rgba(255, 196, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+.stButton button:hover *,
+.stDownloadButton button:hover *,
+[data-testid="stBaseButton-secondaryFormSubmit"]:hover * { color: #111 !important; }
+
+button:active { transform: scale(0.97) !important; }
+
+button:focus-visible,
+a:focus-visible { outline: 2px solid var(--volt) !important; outline-offset: 2px; }
+
+/* ===== SHARP CORNERS ===== */
+input, textarea, code,
+[data-baseweb="select"] > div,
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-testid="stNumberInputContainer"],
+[data-testid="stSidebarNavLink"],
+[data-testid="stAlertContainer"],
+[data-testid="stExpander"] details,
+.stDataFrame, .stTable { border-radius: 0 !important; }
+
+/* ===== INPUT FOCUS ===== */
+[data-testid="stTextInput"] > div:focus-within,
+[data-testid="stNumberInputContainer"]:focus-within,
+[data-baseweb="select"] > div:focus-within {
+  border-color: var(--volt) !important;
+  box-shadow: 0 0 0 1px var(--volt);
+}
+
+/* ===== SIDEBAR NAV ===== */
+[data-testid="stSidebarNavLink"] { border-left: 3px solid transparent; }
+[data-testid="stSidebarNavLink"]:hover { border-left-color: var(--volt); }
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+  border-left-color: var(--red);
+  background: var(--steel-2);
+}
+
+/* ===== METRICS (scoreboard) ===== */
+[data-testid="stMetric"] {
+  background: var(--steel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--volt);
+  border-radius: 0;
+  padding: 1rem 1.2rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+[data-testid="stMetric"]:hover {
+  background: var(--steel-2);
+  border-top-color: var(--red);
+}
+
+[data-testid="stMetricLabel"] { opacity: 0.7; }
+[data-testid="stMetricLabel"] p { font-size: 16px !important; }
+
+[data-testid="stMetricValue"],
+.block-container [data-testid="stMetricValue"] * {
+  font-family: var(--display) !important;
+  font-size: 2.6rem !important;
+  color: var(--volt);
+}
+
+/* ===== FORM ===== */
+.stForm,
+[data-testid="stForm"] {
+  margin-top: 2rem !important;
+  padding: 1.5rem 1rem !important;
+  background: var(--steel) !important;
+  border: 1px solid var(--line) !important;
+  border-top: 4px solid var(--volt) !important;
+  border-radius: 0 !important;
+}
+
+/* ===== PROGRESS, TABS, CAMERA ===== */
+[data-testid="stProgress"] [role="progressbar"] > div > div > div {
+  background: linear-gradient(90deg, var(--volt), var(--red));
+}
+
+[data-baseweb="tab"][aria-selected="true"] { color: var(--volt) !important; }
+[data-baseweb="tab-highlight"] { background-color: var(--volt) !important; }
+
+iframe[title*="webrtc"] { border-left: 4px solid var(--volt); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--iron); }
+::-webkit-scrollbar-thumb { background: var(--steel-2); }
+::-webkit-scrollbar-thumb:hover { background: var(--volt); }
+
+/* ===== MOBILE & ACCESSIBILITY ===== */
+@media (max-width: 640px) {
+  .block-container { padding: 40px 1rem !important; }
+  .stButton button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .stButton button:hover { transform: none; }
+}
+
+/* ===== TEXT VISIBILITY ===== */
+.stApp :is(h1, h2, h3, h4, p, li, label),
+.stApp :is(h1, h2, h3, h4) *,
+.stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stMetricLabel"] * {
+  color: var(--chalk) !important;
+}
+
+[data-testid="stSidebar"] hr { border-color: var(--line) !important; }
+
+[data-testid="stAlertContainer"] {
+  background: var(--steel-2) !important;
+  border-left: 4px solid var(--volt);
+}
+
+.stApp [data-testid="stMetricValue"] * { color: var(--volt) !important; }
